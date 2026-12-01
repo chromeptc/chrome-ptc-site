@@ -204,7 +204,7 @@
   @media (max-width: 900px) { .start .row { grid-template-columns: repeat(2, 1fr); } .start .row .door:last-child:nth-child(odd) { grid-column: 1 / -1; } }
   @media (max-width: 520px) { .start .row { grid-template-columns: 1fr; } }
 
-  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 46px; }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 46px; }
   .facts div { background: rgba(20,20,22,.92); padding: 16px 18px; }
   .facts b { display: block; font-family: var(--head); font-size: 30px; font-weight: 800; letter-spacing: .02em; line-height: 1; }
   .facts span { color: var(--mute); font-size: 14px; }
@@ -549,6 +549,8 @@
     #share-experience .btn { width: 100%; }
     .grid3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
+  .pbtns { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 700px) { .pbtns { width: 100%; } .pbtns .btn { flex: 1 1 100%; } }
 </style>
 </head>
 <body>
@@ -606,7 +608,7 @@
     <div class="eyebrow">Start here</div>
     <h2 style="font-size:clamp(30px,5vw,44px)">What brings you in?</h2>
     <div class="row">
-      <a class="door" href="#pricing"><b>I want to join</b><span>Plans for Spokane and Liberty Lake, with prices.</span><i>See memberships →</i></a>
+      <a class="door" href="#pricing"><b>I want to join</b><span>Plans for Spokane and Liberty Lake.</span><i>See memberships →</i></a>
       <a class="door" href="#training"><b>I want a trainer</b><span>One-on-one training for any fitness level.</span><i>Meet the trainers →</i></a>
     </div>
   </div>
@@ -706,8 +708,6 @@
           <dl>
             <dt>Address</dt><dd>206 E North Foothills, Spokane</dd>
             <dt>Open</dt><dd>24 hours for members</dd>
-            <dt>Membership</dt><dd>$60 a month</dd>
-            <dt>Day pass</dt><dd>$21.82</dd>
           </dl>
           <div class="row">
             <a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup">Join Spokane</a>
@@ -724,8 +724,6 @@
           <dl>
             <dt>Address</dt><dd>21605 E Country Vista Dr Suite A, Liberty Lake</dd>
             <dt>Open</dt><dd>24 hours for members</dd>
-            <dt>Membership</dt><dd>$81.82 a month</dd>
-            <dt>Day pass</dt><dd>$21.82</dd>
           </dl>
           <div class="row">
             <a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup">Join Liberty Lake</a>
@@ -740,9 +738,8 @@
 <section id="pricing">
   <div class="wrap">
     <div class="eyebrow">Memberships</div>
-    <h2>Simple pricing. No surprises.</h2>
+    <h2>Choose your membership.</h2>
     <p class="lede">Pick your gym and your plan. 24/7 access on every plan. All memberships include the red light infrared saunas and the posing room.</p>
-    <p class="lede nofees" style="margin-top:10px; color:var(--white); font-weight:600">No other fees or extra charges. The price you see is the price you pay.</p>
     <div class="tabs" role="tablist" aria-label="Location">
       <button class="tabbtn" role="tab" id="tabF" aria-selected="true" aria-controls="plansF">Spokane</button>
       <button class="tabbtn" role="tab" id="tabL" aria-selected="false" aria-controls="plansL">Liberty Lake</button>
@@ -750,23 +747,23 @@
 
     <div id="plansF" role="tabpanel" aria-labelledby="tabF">
       <div class="plans">
-        <div class="plan"><div class="name">Month to month</div><div class="price">$60<small> /mo</small></div><div class="sub">$50 signup fee</div><ul><li>30-day cancellation</li><li>No contract</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/acd2e2076086a0a5d70c58ed2dafc60b">Choose</a></div>
-        <div class="plan"><div class="name">3 months</div><div class="price">$174.56</div><div class="sub">about $58.19 a month · $25 signup fee</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/0fd626d5855e303d28981720148c6d33">Choose</a></div>
-        <div class="plan"><div class="name">6 months</div><div class="price">$327.30</div><div class="sub">about $54.55 a month · no signup fee</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/748e233f7ab85492a94d342a7b5d9e4c">Choose</a></div>
-        <div class="plan best"><span class="tag">Best value</span><div class="name">12 months</div><div class="price">$600.05</div><div class="sub">about $50 a month · no signup fee</div><ul><li>Lowest monthly cost</li><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/9ff966c6db70814fae646c8088134ea8">Choose</a></div>
+        <div class="plan"><div class="name">Month to month</div><ul><li>30-day cancellation</li><li>No contract</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/acd2e2076086a0a5d70c58ed2dafc60b">Choose</a></div>
+        <div class="plan"><div class="name">3 months</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/0fd626d5855e303d28981720148c6d33">Choose</a></div>
+        <div class="plan"><div class="name">6 months</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/748e233f7ab85492a94d342a7b5d9e4c">Choose</a></div>
+        <div class="plan"><div class="name">12 months</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/9ff966c6db70814fae646c8088134ea8">Choose</a></div>
       </div>
     </div>
 
     <div id="plansL" role="tabpanel" aria-labelledby="tabL" hidden>
       <div class="plans">
-        <div class="plan"><div class="name">Month to month</div><div class="price">$81.82<small> /mo</small></div><div class="sub">$50 signup fee</div><ul><li>30-day cancellation</li><li>No contract</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/f8d0169c69a74ed0d212d68e69203a5e">Choose</a></div>
-        <div class="plan"><div class="name">3 months</div><div class="price">$245.48</div><div class="sub">about $81.83 a month · $25 signup fee</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/5e3e7230956bbfcefdc2fc9e44f9d9fe">Choose</a></div>
-        <div class="plan"><div class="name">6 months</div><div class="price">$469.13</div><div class="sub">about $78.19 a month · no signup fee</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/5e295d232c22e92dea305d44ced4743a">Choose</a></div>
-        <div class="plan best"><span class="tag">Best value</span><div class="name">12 months</div><div class="price">$818.25</div><div class="sub">about $68.19 a month · no signup fee</div><ul><li>Lowest monthly cost</li><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/2b1f0789c08bb2d4c3d13db8bebd0ea3">Choose</a></div>
+        <div class="plan"><div class="name">Month to month</div><ul><li>30-day cancellation</li><li>No contract</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/f8d0169c69a74ed0d212d68e69203a5e">Choose</a></div>
+        <div class="plan"><div class="name">3 months</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/5e3e7230956bbfcefdc2fc9e44f9d9fe">Choose</a></div>
+        <div class="plan"><div class="name">6 months</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/5e295d232c22e92dea305d44ced4743a">Choose</a></div>
+        <div class="plan"><div class="name">12 months</div><ul><li>Renews unless you cancel 7 days before billing</li></ul><a class="btn" href="https://chromeptc.gymmasteronline.com/portal/signup/details/2b1f0789c08bb2d4c3d13db8bebd0ea3">Choose</a></div>
       </div>
     </div>
+    <div class="tourbox pricebox" id="askpricing"><div><b>Pricing</b><span>Email or give us a call to learn more about pricing.</span></div><div class="pbtns"><a class="btn" href="mailto:chromeptc@gmail.com?subject=Pricing%20question">Email us</a><a class="btn ghost" href="tel:5093154827">Call Spokane</a><a class="btn ghost" href="tel:5095089244">Call Liberty Lake</a></div></div>
     <div class="tourbox" id="booktour"><div><b>Book a Tour!</b><span>Call the gym you're interested in to set up a tour.</span></div><button class="btn" type="button" id="tourbtn" aria-haspopup="dialog">Book a tour</button></div>
-    <div class="both"><div><b>Do you want access to both gyms?</b><span style="display:block">Add the other facility to your membership for just $30* per month!</span><span style="display:block; margin-top:8px">Ask an associate for more information and to learn how to get started.</span></div></div>
     <p class="fine">Same terms at both gyms: month to month has a 30-day cancellation, and prepaid plans renew unless you cancel 7 days before billing. Choose a plan and you'll finish on our secure member portal, where you pay and set up your account. After you sign up, call or email us to book a short orientation: a tour, Bluetooth and key fob setup, and a walk through the facility rules.</p>
 
     <div class="hours">
@@ -798,8 +795,8 @@
     <h2>Quick answers.</h2>
     <div class="faq">
       <details><summary>Is the gym really open 24/7?</summary><p>Yes. Members get in any time with the GymMaster app over Bluetooth, or a key fob. The gym is staffed during posted hours, which are subject to change.</p></details>
-      <details><summary>Can I try it before I join?</summary><p>Yes, with a day pass: $21.82 at either gym. A day pass only works at the gym you buy it for, so get it from that gym's page: <a href="spokane.html#daypass">Spokane day pass</a> or <a href="liberty-lake.html#daypass">Liberty Lake day pass</a>. Everyone in the gym is either a member or a day pass holder, so there are no free trials or free guest visits.</p></details>
-      <details><summary>Can I use both Spokane and Liberty Lake?</summary><p>Yes. Add the other facility to your membership for just $30* per month! Ask an associate for more information and to learn how to get started.</p></details>
+      <details><summary>Can I try it before I join?</summary><p>Yes, with a day pass. A day pass only works at the gym you buy it for, so get it from that gym's page: <a href="spokane.html#daypass">Spokane day pass</a> or <a href="liberty-lake.html#daypass">Liberty Lake day pass</a>. Everyone in the gym is either a member or a day pass holder, so there are no free trials or free guest visits.</p></details>
+      <details><summary>Can I use both Spokane and Liberty Lake?</summary><p>Yes. You can add the other facility to your membership. Ask an associate for more information and to learn how to get started.</p></details>
       <details><summary>What if I want to cancel?</summary><p>Month-to-month memberships at both gyms have a 30-day cancellation. Prepaid plans (3, 6 and 12 months) renew automatically unless you give notice 7 days before billing. Questions? Call (509) 315-4827.</p></details>
       <details><summary>What happens after I sign up?</summary><p>Call or email us for a short orientation. We'll give you a tour, set up your Bluetooth and key fob access, and go over the facility rules.</p></details>
       <details><summary>Is it beginner friendly?</summary><p>Our training is tailored to any fitness level, and our members come from all walks of life: powerlifters, bodybuilders, athletes and everyone in between.</p></details>
