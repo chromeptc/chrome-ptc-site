@@ -611,6 +611,24 @@
   "image": "https://www.chromepersonaltraining.com/media/floor-mirror.jpg"
 }
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XDFGX0Z3QM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XDFGX0Z3QM');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  var h = a.getAttribute('href'), n = null, gym = '';
+  if (h.indexOf('tel:') === 0) { n = 'call_click'; gym = h.indexOf('5095089244') > -1 ? 'Liberty Lake' : 'Spokane'; }
+  else if (h.indexOf('mailto:') === 0) n = 'email_click';
+  else if (h.indexOf('gymmasteronline.com') > -1) n = 'join_click';
+  else if (h.indexOf('g.page') > -1) n = 'review_click';
+  else if (h.indexOf('google.com/maps') > -1) { n = 'directions_click'; gym = h.indexOf('Liberty') > -1 ? 'Liberty Lake' : 'Spokane'; }
+  if (n) gtag('event', n, { gym: gym, page: location.pathname });
+}, true);
+</script>
 </head>
 <body>
 <span id="pagetop"></span>
@@ -738,7 +756,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><span class="fleft"><span>© Chrome Personal Training Centre</span><span class="flinks"><a href="spokane.html">Spokane</a><a href="liberty-lake.html">Liberty Lake</a></span></span></div>
+  <div class="wrap"><span class="fleft"><span>© Chrome Personal Training Centre</span><span class="flinks"><a href="spokane.html">Spokane</a><a href="liberty-lake.html">Liberty Lake</a><a href="privacy.html">Privacy</a></span></span></div>
 </footer>
 
 <div class="mbar"><a href="tel:5093154827">Call</a><a href="#daypass">Day pass</a><a class="go" href="https://chromeptc.gymmasteronline.com/portal/signup">Join</a></div>
