@@ -552,6 +552,11 @@
   .pbtns { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 700px) { .pbtns { width: 100%; } .pbtns .btn { flex: 1 1 100%; } }
 </style>
+<style>
+  .gal figure, .photo, .loc .ph, .tr .pic, .owner .pic { position: relative; overflow: hidden; }
+  img.bgimg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; }
+  .tr .pic img.bgimg, .owner .pic img.bgimg { object-position: center top; }
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDFGX0Z3QM"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -644,10 +649,10 @@ document.addEventListener('click', function (e) {
       <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg><h3>Clean and uncrowded</h3><p>Staff are cleaning throughout the day, and it is never too busy to get a great workout in.</p></div>
     </div>
     <div class="gal four">
-      <figure role="img" aria-label="The main floor at Chrome PTC Spokane" style="background-image:url('media/floor-wide.jpg')"></figure>
-      <figure role="img" aria-label="Leg press and plate-loaded machines at Chrome PTC Liberty Lake" style="background-image:url('media/ll-photo-legpress.jpg'); background-position:center 48%"></figure>
-      <figure role="img" aria-label="Red light infrared sauna at Chrome PTC Liberty Lake" style="background-image:url('media/ll-photo-sauna.jpg'); background-position:center 55%"></figure>
-      <figure role="img" aria-label="360 degree posing room" style="background-image:url('media/posing-room.jpg')"></figure>
+      <figure><img class="bgimg" src="media/floor-wide.jpg" alt="The main floor at Chrome PTC Spokane" loading="lazy" decoding="async"></figure>
+      <figure><img class="bgimg" src="media/ll-photo-legpress.jpg" alt="Leg press and plate-loaded machines at Chrome PTC Liberty Lake" loading="lazy" decoding="async" style="object-position:center 48%"></figure>
+      <figure><img class="bgimg" src="media/ll-photo-sauna.jpg" alt="Red light infrared sauna at Chrome PTC Liberty Lake" loading="lazy" decoding="async" style="object-position:center 55%"></figure>
+      <figure><img class="bgimg" src="media/posing-room.jpg" alt="360 degree posing room" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -669,7 +674,7 @@ document.addEventListener('click', function (e) {
         </ul>
         <p style="margin-top:28px; display:flex; flex-wrap:wrap; gap:12px"><button class="btn" type="button" id="bookbtn" aria-haspopup="dialog">Book a consultation</button><a class="btn ghost" href="#team">Meet the trainers</a></p>
       </div>
-      <div class="photos"><div class="photo" role="img" aria-label="Chrome PTC gym floor" style="background-image:url('media/floor-mirror.jpg')"></div><div class="photo" role="img" aria-label="Equipment on the floor at Chrome PTC Liberty Lake" style="background-image:url('media/ll-training.jpg')"></div></div>
+      <div class="photos"><div class="photo"><img class="bgimg" src="media/floor-mirror.jpg" alt="Chrome PTC gym floor" loading="lazy" decoding="async"></div><div class="photo"><img class="bgimg" src="media/ll-training.jpg" alt="Equipment on the floor at Chrome PTC Liberty Lake" loading="lazy" decoding="async"></div></div>
     </div>
   </div>
 </section>
@@ -677,7 +682,7 @@ document.addEventListener('click', function (e) {
   <div class="wrap">
     <h2>Meet the owner</h2>
     <div class="owner">
-      <div class="pic" role="img" aria-label="Brooke Holloman" style="background-image:url('media/t-brooke.jpg')"></div>
+      <div class="pic"><img class="bgimg" src="media/t-brooke.jpg" alt="Brooke Holloman, Chrome PTC" loading="lazy" decoding="async"></div>
       <div class="txt">
         <div class="eyebrow">Locally owned since 2009</div>
         <h3>Brooke Holloman, owner</h3>
@@ -691,17 +696,17 @@ document.addEventListener('click', function (e) {
     <h3 id="team" style="margin-top:0">Meet the training team</h3>
     <p class="lede" style="margin-top:8px">Every one of them tailors each session to your goals.</p>
     <div class="trainers" style="margin-top:28px">
-      <div class="tr"><div class="pic" role="img" aria-label="Darrick Brown" style="background-image:url('media/t-darrick.jpg')"></div><div class="txt"><b>Darrick Brown</b><span>Lead trainer · ISSA certified</span><span class="yrs">14 years of training experience at Chrome PTC</span></div></div>
-      <div class="tr"><div class="pic" role="img" aria-label="Laura Sicilia" style="background-image:url('media/t-laura.jpg')"></div><div class="txt"><b>Laura Sicilia</b><span>Personal trainer · LMP, CPT</span><span class="yrs">16 years of training experience at Chrome PTC</span></div></div>
-      <div class="tr"><div class="pic" role="img" aria-label="Falissitie Nielsen" style="background-image:url('media/t-falissitie.jpg')"></div><div class="txt"><b>Falissitie Nielsen</b><span>Personal trainer · B.S. Exercise Science</span><span class="yrs">5 years of training experience at Chrome PTC</span></div></div>
-      <div class="tr"><div class="pic" role="img" aria-label="Dawson Youngblood" style="background-image:url('media/t-dawson.jpg')"></div><div class="txt"><b>Dawson Youngblood</b><span>Personal trainer · NASM CPT</span><span class="yrs">4+ years of training experience at Chrome PTC</span></div></div>
-      <div class="tr"><div class="pic" role="img" aria-label="Maddie Camyn" style="background-image:url('media/t-maddie.jpg')"></div><div class="txt"><b>Maddie Camyn</b><span>Personal trainer · BA Health &amp; PE · ACE certified</span><span class="yrs">4 years of training experience at Chrome PTC</span></div></div>
-      <div class="tr"><div class="pic" role="img" aria-label="Trish Walker" style="background-image:url('media/t-new.jpg')"></div><div class="txt"><b>Trish Walker</b><span>Bachelor's in Exercise Science</span><span>ISSA Strength and Conditioning / Nutrition Certs</span><span class="yrs">10 years of powerlifting competing USAPL Mentor</span></div></div>
+      <div class="tr"><div class="pic"><img class="bgimg" src="media/t-darrick.jpg" alt="Darrick Brown, Chrome PTC" loading="lazy" decoding="async"></div><div class="txt"><b>Darrick Brown</b><span>Lead trainer · ISSA certified</span><span class="yrs">14 years of training experience at Chrome PTC</span></div></div>
+      <div class="tr"><div class="pic"><img class="bgimg" src="media/t-laura.jpg" alt="Laura Sicilia, Chrome PTC" loading="lazy" decoding="async"></div><div class="txt"><b>Laura Sicilia</b><span>Personal trainer · LMP, CPT</span><span class="yrs">16 years of training experience at Chrome PTC</span></div></div>
+      <div class="tr"><div class="pic"><img class="bgimg" src="media/t-falissitie.jpg" alt="Falissitie Nielsen, Chrome PTC" loading="lazy" decoding="async"></div><div class="txt"><b>Falissitie Nielsen</b><span>Personal trainer · B.S. Exercise Science</span><span class="yrs">5 years of training experience at Chrome PTC</span></div></div>
+      <div class="tr"><div class="pic"><img class="bgimg" src="media/t-dawson.jpg" alt="Dawson Youngblood, Chrome PTC" loading="lazy" decoding="async"></div><div class="txt"><b>Dawson Youngblood</b><span>Personal trainer · NASM CPT</span><span class="yrs">4+ years of training experience at Chrome PTC</span></div></div>
+      <div class="tr"><div class="pic"><img class="bgimg" src="media/t-maddie.jpg" alt="Maddie Camyn, Chrome PTC" loading="lazy" decoding="async"></div><div class="txt"><b>Maddie Camyn</b><span>Personal trainer · BA Health &amp; PE · ACE certified</span><span class="yrs">4 years of training experience at Chrome PTC</span></div></div>
+      <div class="tr"><div class="pic"><img class="bgimg" src="media/t-new.jpg" alt="Trish Walker, Chrome PTC" loading="lazy" decoding="async"></div><div class="txt"><b>Trish Walker</b><span>Bachelor's in Exercise Science</span><span>ISSA Strength and Conditioning / Nutrition Certs</span><span class="yrs">10 years of powerlifting competing USAPL Mentor</span></div></div>
     </div>
     <div class="eyebrow" style="margin-top:64px">The people</div>
     <h2>A gym with real personality.</h2>
     <p class="lede">Powerlifters, bodybuilders, athletes and people from all walks of life. Everyone here is here to work, and nobody is made to feel they don't belong.</p>
-    <p class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>4.9</b> from 360 Google reviews at Spokane &middot; <b>5.0</b> from 25 at Liberty Lake</p>
+    <p class="rating"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>4.9</b> from 360 Google reviews at Spokane &middot; <b>5.0</b> from 34 at Liberty Lake</p>
     <div class="quotes" style="margin-top:22px">
       <div class="q"><p>"It has the closest community of gym rats I've ever seen. I've been to many gyms in Spokane and this is by far my favorite."</p><cite>Phoebe M. &middot; Spokane</cite></div>
       <div class="q"><p>"The atmosphere is welcoming, the equipment is well-maintained, and the staff genuinely care about the success of their members."</p><cite>Eugene B. &middot; Spokane member since 2019</cite></div>
@@ -720,7 +725,7 @@ document.addEventListener('click', function (e) {
     <h2>Two locations. One standard.</h2>
     <div class="locs">
       <article class="loc">
-        <div class="ph" role="img" aria-label="Chrome PTC Spokane gym floor" style="background-image:url('media/floor-wide.jpg')"></div>
+        <div class="ph"><img class="bgimg" src="media/floor-wide.jpg" alt="Chrome PTC Spokane gym floor" loading="lazy" decoding="async"></div>
         <div class="in">
           <h3>Chrome PTC Spokane</h3>
           <dl>
@@ -735,7 +740,7 @@ document.addEventListener('click', function (e) {
         </div>
       </article>
       <article class="loc">
-        <div class="ph" role="img" aria-label="Chrome PTC Liberty Lake gym floor" style="background-image:url('media/ll-hero.jpg'); background-position: center 47%"></div>
+        <div class="ph"><img class="bgimg" src="media/ll-hero.jpg" alt="Chrome PTC Liberty Lake gym floor" loading="lazy" decoding="async" style="object-position:center 47%"></div>
         <div class="in">
           <span class="badge">New location</span>
           <h3>Chrome PTC Liberty Lake</h3>
