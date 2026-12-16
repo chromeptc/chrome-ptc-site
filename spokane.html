@@ -383,6 +383,9 @@
   .mbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--black); border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
   .mbar a { flex: 1; text-align: center; padding: 13px 8px; font-family: var(--head); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 18px; text-decoration: none; border: 2px solid var(--line); }
   .mbar a.go { background: var(--red); border-color: var(--red); }
+  .mbar a { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  @media (max-width: 420px) { .mbar a { font-size: 16px; letter-spacing: .04em; padding-inline: 4px; } }
+  dialog.tour p.orcall { margin: 22px 0 8px; }
   @media (max-width: 900px) { .mbar { display: flex; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .door { transition: none; } }
 
@@ -712,6 +715,7 @@ document.addEventListener('click', function (e) {
     </div>
     <div class="tourbox pricebox" id="askpricing"><div><b>Pricing</b><span>Email or give us a call to learn more about pricing.</span></div><div class="pbtns"><a class="btn" href="mailto:chromeptc@gmail.com?subject=Pricing%20question">Email us</a><a class="btn ghost" href="tel:5093154827">Call us</a></div></div>
     <div class="daypass" id="daypass"><div><b>Day pass</b><span>Single use · This gym only · 18+ · 5am to 8pm Mon to Fri, 8am to 7pm weekends</span></div><a class="btn ghost" href="https://chromeptc.gymmasteronline.com/portal/signup/details/30c297affefc8ce081e1c9f07a5107c8">Get a day pass</a></div>
+    <div class="tourbox" id="booktour"><div><b>Book a Tour!</b><span>Come see the gym. Pick a time that works and we'll set it up.</span></div><button class="btn" type="button" data-tour-open aria-haspopup="dialog">Book a tour</button></div>
     <p class="fine">Month to month has a 30-day cancellation, and prepaid plans renew unless you cancel 7 days before billing. Choose a plan and you'll finish on our secure member portal, where you pay and set up your account.</p>
   </div>
 </section>
@@ -728,7 +732,7 @@ document.addEventListener('click', function (e) {
       <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg><h3>Locker rooms and showers</h3><p>Each locker room has showers, and the floor is cleaned throughout the day.</p></div>
       <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg><h3>Serious equipment</h3><p>A unique selection that is clean, well maintained and rarely out of order.</p></div>
       </div>
-    <div class="gal fit"><div class="frow"><figure style="--ar:0.7428"><img class="bgimg" src="media/sp-photo-legpress.jpg" alt="Leg press and machines at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:0.5622"><img class="bgimg" src="media/sp-photo-racks.jpg" alt="Racks and plate-loaded equipment at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:0.7452"><img class="bgimg" src="media/sp-photo-dumbbells.jpg" alt="Dumbbell rack and mirrors at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:0.6390"><img class="bgimg" src="media/sp-photo-floor.jpg" alt="The main floor and bench area at Chrome PTC Spokane" loading="lazy" decoding="async"></figure></div><div class="frow"><figure style="--ar:1.6990"><img class="bgimg" src="media/floor-wide.jpg" alt="The main floor at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:1.7331"><img class="bgimg" src="media/posing-room.jpg" alt="360° posing room at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:1.8519"><img class="bgimg" src="media/sp-locker-room.jpg" alt="Locker rooms at Chrome PTC Spokane" loading="lazy" decoding="async"></figure></div></div>
+    <div class="gal fit"><div class="frow"><figure style="--ar:0.7484"><img class="bgimg" src="media/sp-photo-legpress.jpg" alt="Leg press and machines at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:0.5622"><img class="bgimg" src="media/sp-photo-racks.jpg" alt="Racks and plate-loaded equipment at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:0.7478"><img class="bgimg" src="media/sp-photo-dumbbells.jpg" alt="Dumbbell rack and mirrors at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:0.6390"><img class="bgimg" src="media/sp-photo-floor.jpg" alt="The main floor and bench area at Chrome PTC Spokane" loading="lazy" decoding="async"></figure></div><div class="frow"><figure style="--ar:1.6990"><img class="bgimg" src="media/floor-wide.jpg" alt="The main floor at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:1.7825"><img class="bgimg" src="media/posing-room.jpg" alt="360° posing room at Chrome PTC Spokane" loading="lazy" decoding="async"></figure><figure style="--ar:1.8519"><img class="bgimg" src="media/sp-locker-room.jpg" alt="Locker rooms at Chrome PTC Spokane" loading="lazy" decoding="async"></figure></div></div>
   </div>
 </section>
 
@@ -736,7 +740,7 @@ document.addEventListener('click', function (e) {
   <div class="wrap">
     <div class="eyebrow">Good to know</div>
     <h2>Questions about Spokane</h2>
-    <div class="faq"><details><summary>Is Chrome PTC Spokane open 24 hours?</summary><p>Yes, for members. You can train any time with the GymMaster app over Bluetooth, or a key fob. The gym is staffed 5am to 9pm Monday to Friday and 8am to 8pm on weekends, and staffed hours are subject to change.</p></details><details><summary>Can I try Spokane before I join?</summary><p>Yes, with a day pass (18 and older). It is good 5am to 8pm Monday to Friday and 8am to 7pm on weekends. There are no free trials or free guest visits.</p></details><details><summary>Can I use both Spokane and Liberty Lake?</summary><p>Yes. You can add the other facility to your membership. Ask an associate for more information and to learn how to get started.</p></details><details><summary>How do I join?</summary><p>Pick your plan above and finish on our secure member portal, or call today to set up a tour and sign up in person. After you join, call or email us to book a short orientation: Bluetooth and key fob setup, and a walk through the facility rules.</p></details></div>
+    <div class="faq"><details><summary>Is Chrome PTC Spokane open 24 hours?</summary><p>Yes, for members. You can train any time with the GymMaster app over Bluetooth, or a key fob. The gym is staffed 5am to 9pm Monday to Friday and 8am to 8pm on weekends, and staffed hours are subject to change.</p></details><details><summary>Can I try Spokane before I join?</summary><p>Yes, with a day pass (18 and older). It is good 5am to 8pm Monday to Friday and 8am to 7pm on weekends. There are no free trials or free guest visits.</p></details><details><summary>Can I use both Spokane and Liberty Lake?</summary><p>Yes. You can add the other facility to your membership. Ask an associate for more information and to learn how to get started.</p></details><details><summary>How do I join?</summary><p>Pick your plan above and finish on our secure member portal, or book a tour and sign up in person. After you join, call or email us to book a short orientation: Bluetooth and key fob setup, and a walk through the facility rules.</p></details></div>
   </div>
 </section>
 
@@ -764,7 +768,60 @@ document.addEventListener('click', function (e) {
   <div class="wrap"><span class="fleft"><span>© Chrome Personal Training Centre</span><span class="flinks"><a href="spokane.html">Spokane</a><a href="liberty-lake.html">Liberty Lake</a><a href="privacy.html">Privacy</a></span></span></div>
 </footer>
 
-<div class="mbar"><a href="tel:5093154827">Call</a><a href="#daypass">Day pass</a><a class="go" href="https://chromeptc.gymmasteronline.com/portal/signup">Join</a></div>
+<dialog class="book tour" id="tourdlg" aria-labelledby="tour-title">
+  <button class="x" type="button" id="tourclose" aria-label="Close">&times;</button>
+  <h3 id="tour-title">Book a tour</h3>
+  <p class="sub">Tell us which gym and when works for you. We'll get back to you to set a time.</p>
+  <form id="tourform">
+    <input type="hidden" name="subject" value="Tour request: Chrome PTC website">
+    <input type="hidden" name="from_name" value="Chrome PTC website">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+    <label class="f" for="t-name">Your name<input type="text" id="t-name" name="name" autocomplete="name" required></label>
+    <label class="f" for="t-contact">Phone or email<input type="text" id="t-contact" name="phone_or_email" autocomplete="email" required></label>
+    <label class="f" for="t-gym">Which gym?<select id="t-gym" name="gym" required><option value="">Choose a gym</option><option selected>Spokane</option><option>Liberty Lake</option></select></label>
+    <label class="f" for="t-time">Best day and time (optional)<input type="text" id="t-time" name="best_day_and_time"></label>
+    <button class="btn" type="submit" id="t-send">Request a tour</button>
+    <p class="formstatus" id="t-status" role="status" aria-live="polite" hidden></p>
+  </form>
+  <p class="sub orcall">Or call us:</p>
+  <div class="callrow">
+    <a href="tel:5093154827" data-gym="Spokane"><span><b>Spokane</b><small>206 E North Foothills</small></span><span class="num">(509) 315-4827</span></a>
+    <a href="tel:5095089244" data-gym="Liberty Lake"><span><b>Liberty Lake</b><small>21605 E Country Vista Dr Suite A</small></span><span class="num">(509) 508-9244</span></a>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var W3F_KEY = '65de983c-0949-41ff-86da-9580c3d93332';
+    var formId = 'tourform';
+    var dlg = document.getElementById('tourdlg'), form = document.getElementById(formId), btn = document.getElementById('t-send'), st = document.getElementById('t-status'), label = btn.textContent;
+    function open() { if (dlg.open) return; st.hidden = true; if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute('open', ''); } }
+    function shut() { if (dlg.close) { dlg.close(); } else { dlg.removeAttribute('open'); } }
+    document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-tour-open]'); if (t) { e.preventDefault(); open(); } });
+    document.getElementById('tourclose').addEventListener('click', shut);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
+    // A link ending in #booktour (for example from a social media bio) opens the form straight away.
+    function fromLink() { if (location.hash === '#booktour') open(); }
+    fromLink(); window.addEventListener('hashchange', fromLink);
+    function say(kind, msg) { st.className = 'formstatus ' + kind; st.textContent = msg; st.hidden = false; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = {}; new FormData(form).forEach(function (val, key) { data[key] = val; });
+      var thanks = 'Thanks! We got your request and will get back to you to set a time.';
+      if (data.botcheck) { say('ok', thanks); form.reset(); return; }
+      if (W3F_KEY.indexOf('PASTE') === 0) { say('preview', "Preview only: this form isn't connected to Chrome PTC's email yet, so nothing was sent."); return; }
+      data.access_key = W3F_KEY;
+      data.subject = 'Tour request (' + data.gym + '): Chrome PTC website';
+      btn.disabled = true; btn.textContent = 'Sending…'; st.hidden = true;
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, j: j }; }); })
+        .then(function (res) { if (!res.ok) { throw new Error('send failed'); } if (window.gtag) { gtag('event', 'form_sent', { form_name: formId }); } say('ok', thanks); form.reset(); })
+        .catch(function () { say('err', "Sorry, that didn't send. Please call (509) 315-4827 or email chromeptc@gmail.com."); })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
+    });
+  })();
+</script>
+
+<div class="mbar"><a href="#booktour" data-tour-open aria-haspopup="dialog">Book a tour</a><a href="#daypass">Day pass</a><a class="go" href="https://chromeptc.gymmasteronline.com/portal/signup">Join</a></div>
 
 <script>
   (function () {
